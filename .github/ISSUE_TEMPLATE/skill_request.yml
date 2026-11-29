@@ -1,0 +1,46 @@
+name: Skill request
+description: Ask for a new skill in this pack.
+labels: ["area: skills", "type: feature", "status: needs-triage"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched the existing issues and this skill is not requested yet.
+          required: true
+  - type: input
+    id: result
+    attributes:
+      label: Result
+      description: In one line, what you want to get (for example "a churn dashboard that updates every night").
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Use case
+      description: Who uses it, and what it replaces today (a SaaS, a spreadsheet, a manual task).
+    validations:
+      required: true
+  - type: checkboxes
+    id: builds
+    attributes:
+      label: What should it build in Runbase?
+      options:
+        - label: Objects (data)
+        - label: Workflows (automation)
+        - label: Pages (dashboards, apps)
+        - label: Connections to external services
+  - type: input
+    id: services
+    attributes:
+      label: External services
+      description: Services the skill needs to call, if any.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      description: Skills are a good first contribution. See CONTRIBUTING.md.
+      options:
+        - label: I can write this skill myself.

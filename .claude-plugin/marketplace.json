@@ -1,0 +1,25 @@
+{
+  "name": "<repo>",
+  "owner": {
+    "name": "Runbase",
+    "url": "https://github.com/getrunbase"
+  },
+  "metadata": {
+    "description": "<One line: the result this skill pack gives you.>",
+    "version": "0.1.0",
+    "runbaseMinVersion": "0.4.4"
+  },
+  "plugins": [
+    {
+      "name": "<repo>",
+      "source": "./",
+      "description": "<One line: the result this skill pack gives you.>",
+      "version": "0.1.0",
+      "author": { "name": "Runbase contributors" },
+      "homepage": "https://github.com/getrunbase/<repo>",
+      "license": "MIT",
+      "keywords": ["runbase", "skills", "mcp"],
+      "skills": ["./skills/example-skill"]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# Issue claiming:
+# - "/assign" in a comment assigns an accepted, unassigned issue to the
+#   commenter;
+# - a comment that asks to take the issue without "/assign" gets a hint;
+# - an issue labelled "status: accepted" gets a "How to take this issue" section.
+name: Assign
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [labeled]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    name: Self-assign with /assign
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/assign')
+    steps:
+      - name: Assign the commenter
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          USER: ${{ github.event.comment.user.login }}
+          ASSIGNEES: ${{ join(github.event.issue.assignees.*.login, ',') }}
+          ACCEPTED: "${{ contains(github.event.issue.labels.*.name, 'status: accepted') }}"
+        run: |
+          if [ "$ACCEPTED" != "true" ]; then
+            msg="This issue is not accepted yet (label status: accepted). A maintainer will answer here."
+          elif [ -n "$ASSIGNEES" ]; then
+            msg="Already assigned to @$ASSIGNEES. Pick another issue, or ask here if it looks inactive."
+          else
+            gh issue edit "$ISSUE" -R "$REPO" --add-assignee "$USER"
+            msg="Assigned to @$USER. Open a draft pull request with \"Closes #$ISSUE\" within 7 days, or the issue is released for someone else."
+          fi
+          gh issue comment "$ISSUE" -R "$REPO" --body "$msg"
+
+  hint:
+    name: Point to /assign
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'issue_comment' &&
+      !github.event.issue.pull_request &&
+      !startsWith(github.event.comment.body, '/assign') &&
+      github.event.comment.user.type != 'Bot' &&
+      github.event.issue.assignees[0] == null &&
+      contains(github.event.issue.labels.*.name, 'status: accepted')
+    steps:
+      - name: Answer a request to take the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          USER: ${{ github.event.comment.user.login }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          # ponytail: keyword heuristic; a miss only means no hint, it never assigns.
+          if printf '%s' "$BODY" | grep -Eiq "(work|working) on (this|it)|tak(e|ing) (this|it)|pick (this|it) up|assign (it to )?me|i('d| would) like to (work|help|contribute|do)|can i (work|take|do|have)"; then
+            gh issue comment "$ISSUE" -R "$REPO" --body "Thanks @$USER! To take this issue, comment \`/assign\` to get assigned."
+          fi
+
+  how-to-take:
+    name: Add the "How to take this issue" section
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'issues' && github.event.label.name == 'status: accepted'
+    steps:
+      - name: Append the section once
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          body=$(gh issue view "$ISSUE" -R "$REPO" --json body --jq .body)
+          case "$body" in *"<!-- how-to-take -->"*) exit 0 ;; esac
+          printf '%s\n\n<!-- how-to-take -->\n## How to take this issue\n\nComment `/assign` to take it. Then open a draft pull request with `Closes #%s` within 7 days, otherwise the issue is released for someone else. See [Pick an issue](https://github.com/%s/blob/main/CONTRIBUTING.md#pick-an-issue).\n' "$body" "$ISSUE" "$REPO" > body.md
+          gh issue edit "$ISSUE" -R "$REPO" --body-file body.md

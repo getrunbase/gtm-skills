@@ -1,0 +1,52 @@
+name: Bug report
+description: A skill does not work as expected.
+labels: ["type: bug", "area: skills", "status: needs-triage"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched the existing issues and this bug is not reported yet.
+          required: true
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: Name of the skill (folder under skills/).
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What the agent did, and what you expected instead. Paste the prompt you used.
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: Agent and version (for example Claude Code 2.x).
+    validations:
+      required: true
+  - type: dropdown
+    id: runbase
+    attributes:
+      label: Runbase
+      options:
+        - Runbase Cloud
+        - Self-hosted
+    validations:
+      required: true
+  - type: input
+    id: runbase-version
+    attributes:
+      label: Runbase version
+      description: Self-hosted only (image tag or release).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or MCP errors
+      description: Remove secrets and personal data first.
+      render: text

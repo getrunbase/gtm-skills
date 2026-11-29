@@ -1,0 +1,47 @@
+# Source of truth for repository labels, synced by .github/workflows/labels.yml.
+# Labels missing from this file are deleted on sync.
+- name: "type: bug"
+  color: "d73a4a"
+  description: Something does not work as expected
+- name: "type: feature"
+  color: "a2eeef"
+  description: New skill or improvement
+- name: "type: docs"
+  color: "0075ca"
+  description: Documentation only
+- name: "type: chore"
+  color: "ededed"
+  description: Tooling, CI or maintenance
+- name: "area: skills"
+  color: "c5def5"
+  description: Skills under skills/
+- name: "status: needs-triage"
+  color: "fbca04"
+  description: Waiting for a maintainer to triage
+- name: "status: accepted"
+  color: "0e8a16"
+  description: Accepted, open for contributions (comment /assign)
+- name: "status: waiting-on-author"
+  color: "fef2c0"
+  description: Waiting for the author to answer or update
+- name: security
+  color: "b60205"
+  description: Security hardening (report vulnerabilities privately, see SECURITY.md)
+- name: "good first issue"
+  color: "7057ff"
+  description: Good for newcomers
+- name: "help wanted"
+  color: "008672"
+  description: Extra attention is needed
+- name: no-issue
+  color: "ededed"
+  description: Pull request without a linked issue
+- name: "autorelease: pending"
+  color: "ededed"
+  description: Release pull request not yet released (release-please)
+- name: "autorelease: tagged"
+  color: "ededed"
+  description: Release pull request released (release-please)
+- name: stale
+  color: "ededed"
+  description: No activity for 60 days (actions/stale)
