@@ -10,7 +10,7 @@ One lead = one account (company, practice, shop, store). Before scoring, map the
 - Numbers: strip units and thousands separators (`"1,200 employees"` = 1200). A range (`"11-50"`) is stored as its bounds; it meets `between` only when both bounds are inside the criterion range, fails only when both are outside, else it is unknown.
 - Text compares case-insensitively, accents removed, trimmed.
 - Domain: lowercase, no scheme, no `www.`, no path (`https://www.Acme.io/pricing` = `acme.io`).
-- Lead key: the domain; without a domain, `name:<slug of name>|<slug of city>`, where the slug is kebab-case: lowercase, accents removed, every run of non-alphanumeric characters replaced by `-`, no leading or trailing `-` (`Cabinet Dr Martin`, `Lyon` = `name:cabinet-dr-martin|lyon`). This is the same rule as `dnc_domain.key`, so the do-not-contact check is an exact key match.
+- Lead key: the bare domain (lowercase, no scheme, no `www.`, no path); without a domain, `name:<slug of name>|<slug of city>`, where the slug is kebab-case: lowercase, accents removed, every run of non-alphanumeric characters replaced by `-`, no leading or trailing `-` (`Cabinet Dr Martin`, `Lyon` = `name:cabinet-dr-martin|lyon`). This is the same rule as `dnc_domain.key`, so the do-not-contact check is an exact key match.
 
 ## Matching one rule
 

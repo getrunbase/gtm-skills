@@ -7,7 +7,7 @@
   "metadata": {
     "description": "A full go-to-market, from strategy to pipeline, adapted to what you sell. Keeps running on Runbase.",
     "version": "0.1.0",
-    "runbaseMinVersion": "0.4.4"
+    "runbaseMinVersion": "0.4.5"
   },
   "plugins": [
     {
@@ -26,17 +26,34 @@
         "mcp"
       ],
       "skills": [
-        "./skills/example-skill",
-        "./skills/gtm-strategy",
-        "./skills/icp-builder",
-        "./skills/persona-builder",
-        "./skills/positioning",
-        "./skills/messaging-framework",
+        "./skills/campaign-hypotheses",
         "./skills/channel-strategy",
-        "./skills/lead-scoring",
-        "./skills/hook-and-sequence",
+        "./skills/competitor-intel",
+        "./skills/content-engine",
+        "./skills/expansion-signals",
         "./skills/gtm-dashboard",
-        "./skills/gtm-review"
+        "./skills/gtm-review",
+        "./skills/gtm-strategy",
+        "./skills/hook-and-sequence",
+        "./skills/icp-builder",
+        "./skills/intent-signals-radar",
+        "./skills/jobs-to-be-done",
+        "./skills/lead-enrichment",
+        "./skills/lead-scoring",
+        "./skills/lead-sourcing",
+        "./skills/lost-deal-revival",
+        "./skills/market-sizing",
+        "./skills/messaging-framework",
+        "./skills/persona-builder",
+        "./skills/play-agency-freelance",
+        "./skills/play-b2b-saas",
+        "./skills/play-ecommerce",
+        "./skills/play-local-services",
+        "./skills/positioning",
+        "./skills/pricing-packaging",
+        "./skills/reply-handler",
+        "./skills/value-asset-designer",
+        "./skills/value-asset-outreach"
       ]
     }
   ]
