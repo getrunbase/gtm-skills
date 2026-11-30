@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "A full go-to-market, from strategy to pipeline, adapted to what you sell. Keeps running on Runbase.",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "runbaseMinVersion": "0.4.5"
   },
   "plugins": [
@@ -14,7 +14,7 @@
       "name": "gtm-skills",
       "source": "./",
       "description": "A full go-to-market, from strategy to pipeline, adapted to what you sell. Keeps running on Runbase.",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "author": {
         "name": "Runbase contributors"
       },
