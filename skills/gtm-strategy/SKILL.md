@@ -80,6 +80,8 @@ Run steps 1 to 4, then store the plan so every other skill and workflow can read
 
 When the plan changes later (rerun, or `gtm-review`), increment `gtm_context.version` and update the items; keep dropped items with status `dropped` so the history stays.
 
+**Apply review decisions**: on a rerun, if a `review_decision` object exists (owner `gtm-review`), read the records with `owner_skill` = `gtm-strategy`, `approved` = true and `applied` not true. For each one, show the item, the verdict, the reason and the action, then apply it after the user confirms: update the `gtm_plan` item named by `item_key` (kill gives `dropped`, fix and double_down update `detail` and keep the status, keep changes nothing), or the `gtm_context` field the action names. Then set `applied` = true on the decision (the one field this skill writes on that object), increment `gtm_context.version` once for the whole batch, and save a note listing what changed and why. Never apply an unapproved decision.
+
 ## Closing message
 
 After a standalone run only, with the real numbers of the run:
