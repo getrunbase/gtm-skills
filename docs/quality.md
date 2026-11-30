@@ -5,7 +5,7 @@ Every GTM skill is reviewed against this grid before merge. A reviewer (human or
 ## How the review runs
 
 1. Run the skill on two of the fictional businesses in [evals/businesses](../evals/businesses/), chosen to be as different as possible.
-2. Run it once in standalone mode, once in Runbase mode against a dedicated test workspace (maintainers use `gtm-skills-test`; pass `workspace` on every MCP call). Clean up with `workspace.purge_test`.
+2. Run it once in standalone mode, once in Runbase mode against a dedicated test workspace (maintainers use `gtm-skills-test`; pass `workspace` on every MCP call). Clean up with `workspace.purge_test`. On a shared workspace, `workspace.purge_test` deletes every tester's test records: purge only the record and page ids you created (`records.delete`, `page.delete`), or use a separate test workspace per tester.
 3. Score the grid below. Fix and rerun at most twice, then a maintainer reads it.
 
 ## Grid
