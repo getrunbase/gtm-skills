@@ -103,6 +103,7 @@ Run steps 1 to 5, then store the framework so every outreach and content skill r
 3. **Records**: upsert pillars and messages with `records.upsert_batch`, matching on `key`, so a rerun updates instead of duplicating. Upsert overwrites every field sent, so protect results:
    - First read the existing `message` records with `records.search` and collect their keys.
    - Never put `sends`, `replies` or `conversions` in the upsert payload; set them to 0 only when creating a new key.
+   - Roll-up (this skill owns these fields): when `hook-and-sequence` objects exist, set `sends` = count of `touch` with status `sent` and `replies` = count of `enrollment` with a `replied_at`, both through `sequence.message` = `message.key`, with `records.update`. A message with no sequence keeps its values.
    - Omit `status` for any key that already exists. Only new keys get a status: `testing` for the top 2 per persona, `draft` for the rest.
 4. **Notes**: save the reasoning (customer phrases used, why each pillar, what each test should prove) and a "Hypotheses to test" section (pillars without proof, unknown pains, missing personas or proof points to collect with `persona-builder` or `positioning`, other gaps) with `notes.save` on `message_pillar`, and the scoring and key rules on `message`.
 5. **Context**: do not write `gtm_context` or `positioning`. If the core promise sharpens the positioning, propose the new sentence and recommend a `positioning` rerun, which owns it.

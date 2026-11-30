@@ -57,7 +57,7 @@ For each kept channel, write:
 - **Budget**: monthly cash and hours per week; check the sum fits the monthly budget and team time, otherwise drop the lowest channel.
 - **Metric**: one leading metric (replies, qualified leads, reviews) and one result metric (meetings, deals), with a target per week.
 - **Stop rule**: the threshold and date at which the channel is paused. *Ex: "under 2 % reply rate after 400 emails, pause".*
-- **Next skill**: the skill that executes it (`signal-based-outbound`, `cold-email-sequences`, `linkedin-content`, `seo-content`, `partner-program`...). Only name installed skills; for a missing one, give the manual first step.
+- **Next skill**: the skill that executes it (for outbound email or LinkedIn, `lead-scoring` then `hook-and-sequence`; for other channels the manual first step until a skill exists). Only name installed skills; for a missing one, give the manual first step.
 
 Then list the channels not kept with the condition that would bring each back (for example "paid ads once the ACV passes 5k" or "events when the team has a second seller").
 

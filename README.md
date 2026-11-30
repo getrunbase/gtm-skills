@@ -31,6 +31,10 @@ Then ask your agent for the result, for example: "<example prompt>".
 | [positioning](skills/positioning/) | What you are against the real alternatives, with proof points to back each claim |
 | [messaging-framework](skills/messaging-framework/) | A message house per segment and one angle per persona, tied to proof |
 | [channel-strategy](skills/channel-strategy/) | The 1 to 3 channels worth your time, scored and turned into a weekly cadence |
+| [lead-scoring](skills/lead-scoring/) | Every lead scored on fit, need and timing with the reasons, and a shortlist to work from |
+| [hook-and-sequence](skills/hook-and-sequence/) | One verifiable hook per prospect and a short sequence, sent only after your go |
+| [gtm-dashboard](skills/gtm-dashboard/) | Your funnel against its targets, per segment, channel and message, updated every week |
+| [gtm-review](skills/gtm-review/) | A weekly or monthly review that keeps, kills or doubles down on each bet, with reasons |
 
 ## What you need to run it
 
