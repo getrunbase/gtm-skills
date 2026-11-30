@@ -1,25 +1,43 @@
 {
-  "name": "<repo>",
+  "name": "gtm-skills",
   "owner": {
     "name": "Runbase",
     "url": "https://github.com/getrunbase"
   },
   "metadata": {
-    "description": "<One line: the result this skill pack gives you.>",
+    "description": "A full go-to-market, from strategy to pipeline, adapted to what you sell. Keeps running on Runbase.",
     "version": "0.1.0",
     "runbaseMinVersion": "0.4.4"
   },
   "plugins": [
     {
-      "name": "<repo>",
+      "name": "gtm-skills",
       "source": "./",
-      "description": "<One line: the result this skill pack gives you.>",
+      "description": "A full go-to-market, from strategy to pipeline, adapted to what you sell. Keeps running on Runbase.",
       "version": "0.1.0",
-      "author": { "name": "Runbase contributors" },
-      "homepage": "https://github.com/getrunbase/<repo>",
+      "author": {
+        "name": "Runbase contributors"
+      },
+      "homepage": "https://github.com/getrunbase/gtm-skills",
       "license": "MIT",
-      "keywords": ["runbase", "skills", "mcp"],
-      "skills": ["./skills/example-skill"]
+      "keywords": [
+        "runbase",
+        "skills",
+        "mcp"
+      ],
+      "skills": [
+        "./skills/example-skill",
+        "./skills/gtm-strategy",
+        "./skills/icp-builder",
+        "./skills/persona-builder",
+        "./skills/positioning",
+        "./skills/messaging-framework",
+        "./skills/channel-strategy",
+        "./skills/lead-scoring",
+        "./skills/hook-and-sequence",
+        "./skills/gtm-dashboard",
+        "./skills/gtm-review"
+      ]
     }
   ]
 }
