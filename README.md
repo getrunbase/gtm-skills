@@ -10,7 +10,7 @@
 ![Plays](https://img.shields.io/badge/plays-4-black)
 [![Runs on Runbase](https://img.shields.io/badge/runs%20on-Runbase-black)](https://getrunbase.com?utm_source=github&utm_medium=skills&utm_campaign=gtm-skills)
 
-<img src="assets/motion/hero.webp" alt="An agent asks what you sell, then the GTM plan, the scored leads and the weekly dashboard appear in Runbase." width="100%">
+<img src="assets/motion/hero.webp" alt="Claude runs the GTM skills one after another: a plan, an ICP, 240 leads, 38 in tier A, a verifiable hook sent after your OK, then a weekly review that loops back to the strategy." width="100%">
 
 </div>
 
@@ -126,7 +126,7 @@ Every skill works on its own, in your agent session. Connect Runbase and the sam
 | Signals and outreach | Run by hand | Workflows on a schedule, with your approval before each send |
 | Results | What you remember | A live dashboard and a weekly review that updates the strategy |
 
-<img src="assets/motion/two-modes.webp" alt="The same skill run twice: once as a chat answer, once as a database, a workflow and a dashboard in Runbase." width="100%">
+<img src="assets/motion/runbase.webp" alt="In Runbase, a weight changes in the ICP, the leads rescore automatically and the shortlist updates with a new lead." width="100%">
 
 ## What you need to run it
 
