@@ -32,7 +32,11 @@
         "./skills/persona-builder",
         "./skills/positioning",
         "./skills/messaging-framework",
-        "./skills/channel-strategy"
+        "./skills/channel-strategy",
+        "./skills/lead-scoring",
+        "./skills/hook-and-sequence",
+        "./skills/gtm-dashboard",
+        "./skills/gtm-review"
       ]
     }
   ]
