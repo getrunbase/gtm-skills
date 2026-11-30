@@ -13,6 +13,7 @@ Skills speak first to growth, ops, RevOps and marketing teams who build their ow
 - **Frontmatter**: `name` and `description` are required. The description says what the skill does and when the agent should use it.
 - **Size**: `SKILL.md` stays under 500 lines. Move long material to `references/`.
 - **English only**: skills, READMEs and comments are written in English.
+- **Two modes**: every skill works without Runbase (does the job once, outputs a document, table or CSV) and with Runbase (installs objects, workflows and pages that keep running). It has the sections `## Standalone mode`, `## Runbase mode` and `## Closing message`. Rules and closing message template: [docs/two-modes.md](docs/two-modes.md).
 - **Runbase MCP**: skills call Runbase through its MCP tools (`workspace.describe` first). They never delete or overwrite user data without asking.
 - **Result-first READMEs**: every skill README opens with one line of the result, then its motion, then prerequisites, then what it creates in Runbase, and ends with the "What you need to run it" block from `docs/run-it-block.md`.
 - **Register the skill**: add it to the skills table in `README.md` and to `skills` in `.claude-plugin/marketplace.json`.
