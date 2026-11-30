@@ -26,6 +26,11 @@ Then ask your agent for the result, for example: "<example prompt>".
 | --- | --- |
 | [example-skill](skills/example-skill/) | <One line: the result, not the plumbing.> |
 | [gtm-strategy](skills/gtm-strategy/) | A go-to-market plan built for what you sell, kept as a living plan |
+| [icp-builder](skills/icp-builder/) | Your ideal customer profile from your best and worst accounts, scored criteria and a do-not-contact list |
+| [persona-builder](skills/persona-builder/) | The people who buy, block and use, with their objections backed by sources |
+| [positioning](skills/positioning/) | What you are against the real alternatives, with proof points to back each claim |
+| [messaging-framework](skills/messaging-framework/) | A message house per segment and one angle per persona, tied to proof |
+| [channel-strategy](skills/channel-strategy/) | The 1 to 3 channels worth your time, scored and turned into a weekly cadence |
 
 ## What you need to run it
 

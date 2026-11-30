@@ -27,7 +27,12 @@
       ],
       "skills": [
         "./skills/example-skill",
-        "./skills/gtm-strategy"
+        "./skills/gtm-strategy",
+        "./skills/icp-builder",
+        "./skills/persona-builder",
+        "./skills/positioning",
+        "./skills/messaging-framework",
+        "./skills/channel-strategy"
       ]
     }
   ]
