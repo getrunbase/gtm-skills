@@ -76,7 +76,7 @@ Follow [references/cleaning.md](references/cleaning.md), in code:
 
 1. **Normalise**: domain (lowercase, no scheme, no `www.`, no path), name, city, phone, category.
 2. **Junk filter**: drop directories, marketplaces, social profiles and aggregators as domains (list in the reference), closed places, results with neither a domain nor a city. Count each reason.
-3. **Lead key**: the domain, else `name:<slug of name>|<slug of city>`, the same rule as `dnc_domain` and `lead_score`. *Ex: `boulangerie-martin.fr`, `name:cabinet-dr-martin|lyon`.*
+3. **Lead key**: the bare domain (lowercase, no scheme, no `www.`, no path), else `name:<slug of name>|<slug of city>`, where a slug is kebab-case: lowercase, accents removed, every run of non-alphanumeric characters replaced by `-`, no leading or trailing `-`; the same rule as `dnc_domain.key` and `lead_score.key`, so a key matches across skills exactly. *Ex: `boulangerie-martin.fr`, `name:cabinet-dr-martin|lyon`.*
 4. **Dedupe**: merge duplicates within the run on the key; then compare with the existing `lead` records: a known key is a duplicate (update `last_seen_on`, never re-create it).
 5. **Do-not-contact gate**: exact key match with `dnc_domain` = excluded, never stored as a lead, counted. Near match (same name slug, other city; or same domain root) = stored with status `to_check`.
 6. **ICP filter**: apply only the criteria whose field the source returns (category, city, rating, reviews count); a criterion on an unknown field never excludes a lead.

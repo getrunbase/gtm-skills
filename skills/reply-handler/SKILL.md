@@ -55,7 +55,7 @@ Show a table: prospect, class, reason (rule id or AI quote and confidence), matc
 
 ## Step 5: stop the enrollment
 
-Write only the fields `hook-and-sequence` designates for replies (its Runbase mode, "Replies"): `enrollment.status`, `enrollment.reply_outcome` and `enrollment.replied_at`, plus a `suppression` record for an unsubscribe or a bounce. Nothing else on its objects: never touch `touch`, `sequence` or `next_touch_at`; its next run skips the remaining touches with reason `replied`.
+Write only the fields `hook-and-sequence` designates for replies (its Runbase mode, "Replies"): `enrollment.status`, `enrollment.reply_outcome` and `enrollment.replied_at`, plus a new `suppression` record (`key` = the lowercased email, else the LinkedIn URL, else the phone digits; `reason`; `added_at`) for an unsubscribe or a bounce. Nothing else on its objects: never touch `touch`, `sequence` or `next_touch_at`; its next run skips the remaining touches with reason `replied`.
 
 | Class | `status` | `reply_outcome` | `suppression` |
 |---|---|---|---|

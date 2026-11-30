@@ -24,7 +24,7 @@ A category or field the source did not return never drops an item: unknown never
 
 ## Lead key
 
-The domain when there is one, otherwise `name:<slug of name>|<slug of city>`. This is the same rule as `dnc_domain.key` (owned by `icp-builder`) and `lead_score.key` (owned by `lead-scoring`), so the three match exactly.
+The bare domain when there is one (lowercase, no scheme, no `www.`, no path, as normalised above), otherwise `name:<slug of name>|<slug of city>`. This is the same rule as `dnc_domain.key` (owned by `icp-builder`) and `lead_score.key` (owned by `lead-scoring`), so the three match exactly.
 
 ## Dedupe and do-not-contact gate
 

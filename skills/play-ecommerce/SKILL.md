@@ -20,7 +20,7 @@ It does not fit a store selling to consumers (its buyers are not stores): say so
 
 Call `workspace.describe`. If it answers, use the Runbase mode. If the call is not available or fails, use the standalone mode and say so in one line.
 
-In the Runbase mode, look for an `ecommerce_play_step` object (this play's own; the other plays keep their own progress objects). If it has records for the segment being run, show the progress table (step, skill, status) in 5 lines max and resume at the first step not `done` or `skipped`. Never restart a finished step without asking.
+In the Runbase mode, look for a `play_run` object (shared by the four plays, see the Runbase mode). If it has records with `play` = `play-ecommerce` for the segment being run, show the progress table (step, skill, status) in 5 lines max and resume at the first step not `done` or `skipped`. Never restart a finished step without asking.
 
 ## Step 0: fit check, in one message
 
@@ -56,20 +56,20 @@ The play runs for one segment: the `segment.name` picked in step 1 (an `active` 
 | 3 | `persona-builder` | `persona` has 1 record | no |
 | 4 | `positioning` | `positioning` has 1 record | no |
 | 5 | `messaging-framework` | `message` has 1 record | no |
-| 6 | `channel-strategy` | `channel` has 1 record with status `active` | no |
+| 6 | `channel-strategy` | `channel` has 1 record with status `active` (no `segment` field: per workspace) | no |
 | 7 | `lead-sourcing` | `lead` has 1 record | no |
-| 8 | `lead-enrichment` | `enriched_contact` has 1 record | yes |
+| 8 | `lead-enrichment` | `enriched_contact` has 1 record whose `lead` is the `key` of a `lead` of the segment | yes |
 | 9 | `lead-scoring` | `lead_score` has 1 record | no |
 | 10 | `intent-signals-radar` | `watchlist` has 1 record | yes |
 | 11 | `value-asset-designer` | `value_asset` has 1 record | no |
 | 12 | `value-asset-outreach` | `asset_instance` has 1 record | yes |
 | 13 | `campaign-hypotheses` | `campaign` has 1 record | no |
 | 14 | `hook-and-sequence` | `sequence` has 1 record | no |
-| 15 | `reply-handler` | `reply` object exists | yes |
+| 15 | `reply-handler` | `reply` has 1 record whose `sequence` is the `key` of a `sequence` of the segment | yes |
 | 16 | `gtm-dashboard` | `funnel_target` has 1 record | no |
-| 17 | `gtm-review` | `review` has 1 record | yes |
+| 17 | `gtm-review` | `review` has 1 record with `period_end` on or after the step's `play_run.started_at` (no `segment` field) | yes |
 
-**Done check, in code**: `done = object_exists and count(records matching the filter) >= 1`. The object is read with `objects.get`, the count with `records.search` (filter on `status` only when the object has that field and that option). Every count is scoped to the play's segment: filter `segment` = the exact `segment.name` (on `segment` itself, `name` = it). `gtm_context` is one per workspace and is not filtered. An object without a `segment` field cannot be scoped: its step is `unknown` with the reason "no segment field", never `done` from another segment's records. An object that does not exist means `todo`, never `done`; a failed read means `unknown` and the step is shown as "to check", never as done or as failed. In standalone mode, a step is done when the skill produced its document in this session.
+**Done check, in code**: `done = object_exists and count(records matching the filter) >= 1`. The object is read with `objects.get`, the count with `records.search` (filter on `status` only when the object has that field and that option). Every count is scoped to the play's segment: filter `segment` = the exact `segment.name` (on `segment` itself, `name` = it). `gtm_context` is one per workspace and is not filtered. Objects without a `segment` field are scoped as the table says: `enriched_contact` through `lead`, `reply` through `sequence`, `channel` and `review` per workspace. Any other object without a `segment` field is `unknown` with the reason "no segment field", never `done` from another segment's records. An object that does not exist means `todo`, never `done`; a failed read means `unknown` and the step is shown as "to check", never as done or as failed. In standalone mode, a step is done when the skill produced its document in this session.
 
 Optional steps are proposed with one line on what they add; skipping one sets `skipped`. Skills outside the chain (`market-sizing`, `competitor-intel`, `pricing-packaging`, `content-engine`, `jobs-to-be-done`) are proposed once at the end when the GTM context names a gap they close (for example no size estimate, a competitor in most lost deals, the app store as a channel needing listing content).
 
@@ -83,17 +83,20 @@ Run steps 0 to 3 in the conversation. Each skill runs in its standalone mode and
 
 ## Runbase mode
 
-Run steps 0 to 3. Every core object is created by its owner skill; the play creates only `ecommerce_play_step`.
+Run steps 0 to 3. Every core object is created by its owner skill; the play creates only `play_run`, and only when it is missing.
 
 1. **Database**: reuse the `GTM` database (slug `gtm`, created by `gtm-strategy`; find it with `databases.list`); create it with `databases.create` (name `GTM`, slug `gtm`) only if the play runs before `gtm-strategy` stores anything. Pass `database: "gtm"` to `objects.create`, so the object sits next to `icp` and the others, never in the default database.
-2. **Object** (`objects.create`, with a one-line description and a note via `notes.save`; extend with `objects.update_schema`, never duplicate):
-   - `ecommerce_play_step`: one record per segment and step of this play. Fields: `key` (text, unique, `{segment slug}:{step slug}`, for example `shopify-beauty-brands:lead-sourcing`), `segment` (text, the exact `segment.name`), `step` (number, 1 to 17), `skill` (text, the skill name), `status` (select: todo, in_progress, done, skipped, blocked, unknown), `optional` (bool), `done_check` (text, the object and filter of the table), `records_count` (number, empty when unknown), `presets` (text, what the play pre-filled), `checked_at` (date), `reason` (text, why blocked, skipped or unknown).
-3. **Records**: upsert the 17 steps with `records.upsert_batch` matching on `key` (one set per segment), so a rerun updates instead of duplicating. Update a step after each run and each done check.
+2. **Object** `play_run`, shared by the four plays (`play-b2b-saas`, `play-ecommerce`, `play-agency-freelance`, `play-local-services`): one record per play x segment x step. Exception to the one-owner rule, stated the same way in the four plays: no play owns `play_run`; any of them creates it when it is missing, always with the identical schema below. Call `objects.get` on `play_run` first:
+   - Missing: create it with `objects.create` in the GTM database (a one-line description and a note via `notes.save`), with exactly the fields below.
+   - Present: never recreate it and never change a field. An older `play_run` that lacks a field below gets only that field with `objects.update_schema`; never rename, retype or remove a field.
+   - Each play writes only the records whose `play` is its own name, never another play's records.
+   - Fields: `key` (text, unique, `{play}.{segment slug}.{step:02}`; the segment slug is kebab-case(`segment.name`): lowercase, accents removed, every run of non-alphanumeric characters replaced by `-`, no leading or trailing `-`; for example `play-ecommerce.shopify-beauty-brands.07`), `play` (text, the play name), `segment` (text, the exact `segment.name`), `step` (number), `skill` (text, the skill names of the step, comma-separated), `optional` (bool), `presets` (text, the presets the user confirmed for the step), `output_object` (text), `done_check` (text, the object and filter counted), `records_count` (number, empty when unknown), `status` (select: todo, in_progress, done, skipped, blocked, unknown), `reason` (text, why blocked, skipped or unknown), `started_at` (date), `done_at` (date), `checked_at` (date).
+3. **Records**: upsert the 17 steps with `records.upsert_batch` matching on `key` (one set per segment, `play` = `play-ecommerce`), so a rerun updates instead of duplicating. Update a step after each run and each done check.
 4. **Function and workflow** (read `workflows.guide` and `workflows.examples` first):
-   - `fn.play_progress`: for each `ecommerce_play_step` of the segment (input `segment`), applies the done check of its row: reads the object with `objects.get`, counts with `records.search`, sets `status` (`done`, `todo`, or `unknown` on a failed read; never touches `skipped` or `blocked`), `records_count` and `checked_at`. Test it with `functions.test { dryRun: true }`.
-   - **Play progress**: manual trigger and a weekly schedule (Monday 8:00, the user's timezone), loops over the `segment` values found in `ecommerce_play_step` and calls `fn.play_progress` for each. The done check reads up to 17 objects per segment, so it stays in one function: the `workflow.singleFunction` lint of `workflows.validate` is expected here; say so in the workflow note. Check with `workflows.validate` and `workflows.dry_run`, then `workflows.activate` after the user's yes.
-5. **Notes**: on `ecommerce_play_step`, the fit check answers, the presets used per step and the done rule; on the workflow, what it reads and that it never writes an object it does not own.
-6. **Page**: read `page.guide` and `page.examples`, then `page.create` a "E-commerce play" page. Top: a one-line subtitle on how to use it (the next step to run is highlighted; ask the agent to run it). Then KPI cards (steps done, blocked, to check), the steps as a table ordered by `step` with skill, status, records count and checked date, and links to the pages the chained skills created (GTM plan, GTM dashboard) when they exist. Filter the table on the segment (a select at the top when several segments ran). Reference `ecommerce_play_step` by the uuid returned by `objects.get`. Check with `page.screenshot` and `page.errors`.
+   - `fn.play-ecommerce-progress` (function names are kebab-case): for each `play_run` record with `play` = `play-ecommerce` of the segment (input `segment`), applies the done check of its row: reads the object with `objects.get`, counts with `records.search`, sets `status` (`done`, `todo`, or `unknown` on a failed read; never touches `skipped` or `blocked`), `records_count` and `checked_at`. Test it with `functions.test { dryRun: true }`.
+   - **Play progress**: manual trigger and a weekly schedule (Monday 8:00, the user's timezone), loops over the `segment` values found in the `play_run` records of `play-ecommerce` and calls `fn.play-ecommerce-progress` for each. It writes only `play_run` records of this play. The done check reads up to 17 objects per segment, so it stays in one function: the `workflow.singleFunction` lint of `workflows.validate` is expected here; say so in the workflow note. Check with `workflows.validate` and `workflows.dry_run`, then `workflows.activate` after the user's yes.
+5. **Notes**: the fit check answers go in `presets` of the step 1 `play_run` record, the presets used in `presets` of each step, the done rule in `done_check`; on the workflow, what it reads and that it never writes an object it does not own.
+6. **Page**: read `page.guide` and `page.examples`, then `page.create` a "E-commerce play" page. Top: a one-line subtitle on how to use it (the next step to run is highlighted; ask the agent to run it). Then KPI cards (steps done, blocked, to check), the steps as a table ordered by `step` with skill, status, records count and checked date, and links to the pages the chained skills created (GTM plan, GTM dashboard) when they exist. Filter the table on the segment (a select at the top when several segments ran). Filter the table on `play` = `play-ecommerce`. Reference `play_run` by the uuid returned by `objects.get`. Check with `page.screenshot` and `page.errors`.
 7. **Report**: what the play created, the chain status, the link to the page, and the next step.
 
 **Objects read** (each owned by its skill, read with `objects.get` and `records.search`; if one is missing, name the owner skill and offer to run it, or go on with the standalone output of that step if the user declines): `gtm_context`, `segment`, `gtm_plan` (`gtm-strategy`), `icp` (`icp-builder`), `persona` (`persona-builder`), `positioning` (`positioning`), `message` (`messaging-framework`), `channel` (`channel-strategy`), `lead` (`lead-sourcing`), `enriched_contact` (`lead-enrichment`), `lead_score` (`lead-scoring`), `watchlist` (`intent-signals-radar`), `value_asset` (`value-asset-designer`), `asset_instance` (`value-asset-outreach`), `campaign` (`campaign-hypotheses`), `sequence` (`hook-and-sequence`), `reply` (`reply-handler`), `funnel_target` (`gtm-dashboard`), `review` (`gtm-review`).
@@ -112,7 +115,7 @@ Runbase is open source: self-host it free, or use the Cloud Free plan. https://g
 ## Rules
 
 - The play never duplicates a skill's logic: no scoring, sourcing, writing or sending of its own. It passes presets and reads results.
-- The play writes only `ecommerce_play_step`. Every other object is written by its owner skill.
+- The play writes only its own `play_run` records (`play` = `play-ecommerce`), and creates `play_run` only when it is missing. Every other object is written by its owner skill.
 - Presets are starting hypotheses the user can change, never facts about the business. Unknown stays unknown.
 - No paid call from the play itself. Each chained skill shows its own dry run and cost and waits for a yes.
 - Providers are connectors the user picks. No default AI provider, no default data vendor.

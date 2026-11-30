@@ -23,7 +23,7 @@ This skill creates only `health_rule`, `account_health` and `health_signal`. It 
 | `segment` | `gtm-strategy` | `name`, status `active` |
 | `persona` | `persona-builder` | `key`, `role`, `triggers` (to seed signals) |
 | `proof_point` | `positioning` | `key`, `proof` (cited in upgrade drafts) |
-| `signal` | `intent-signals-radar` | records whose `account` matches a customer: `type`, `event_date`, `evidence`, `evidence_url` (copied into `health_signal` in step 4, never rescraped) |
+| `signal` | `intent-signals-radar` | records whose `account` equals a customer's account key: `key`, `account`, `type`, `event_date`, `undated`, `observed_on`, `evidence`, `evidence_url`, `status` not `dismissed` (copied into `health_signal` in step 4, never rescraped) |
 | `dnc_domain` | `icp-builder` | records with `reason` = customer: `key`, `domain`, `name`, `city` (optional seed for `account_health`, same key rule) |
 | the user's customer object | the user | the columns mapped in step 1 (read only) |
 
@@ -52,7 +52,7 @@ Internal data is free. For external sources, compute in code with [references/ap
 
 ## Step 4: collect, detect, score
 
-1. Load customers: normalise one row per account with the key rule (bare domain, else `name:<slug of name>|<slug of city>`, the same rule as `icp-builder`). Show the column mapping and the rows skipped with the reason.
+1. Load customers: normalise one row per account with the key rule (the bare domain (lowercase, no scheme, no `www.`, no path), else `name:<slug of name>|<slug of city>`, where a slug is kebab-case: lowercase, accents removed, every run of non-alphanumeric characters replaced by `-`, no leading or trailing `-`; the same rule as `icp-builder` and `intent-signals-radar`). Show the column mapping and the rows skipped with the reason.
 2. Reuse radar signals: for each `signal` whose `account` matches an account key, find the active `health_rule` with `source` = `intent_signal` and `family` = the signal's `type` (`funding` and `tender` map to `other`). Copy `event_date`, `undated`, `evidence` and `evidence_url` into a `health_signal` with key `{account}:{health_rule key}:{event_date}`, the rule's `kind`, `family` and `weight`. A signal with no matching rule is counted as "not mapped", never scored.
 3. Run the external sources once (Runbase: Apify blocks; standalone: the user runs them or pastes CSVs).
 4. Detect in code: compare with the previous snapshot or apply the rule's operator; apply the guards of [references/signals.md](references/signals.md) in order.

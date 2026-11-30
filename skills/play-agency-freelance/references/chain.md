@@ -32,4 +32,4 @@ The order the play runs the skills in, what each one produces for the niche, and
 | 8 | `lead_score` has a record with `segment` = `{niche}`, and `enriched_contact` has a record whose `lead` is the `key` of a `lead` with `segment` = `{niche}` |
 | 9 | `asset_instance` has a record with `segment` = `{niche}` |
 | 10 | `campaign` and `sequence` each have a record with `segment` = `{niche}` |
-| 11 | `reply` has a record whose `sequence` is the `key` of a `sequence` with `segment` = `{niche}`; `funnel_target` has a record with `segment` = `{niche}`; `review` has a record with `period_end` on or after the step's `started_on` |
+| 11 | `reply` has a record whose `sequence` is the `key` of a `sequence` with `segment` = `{niche}`; `funnel_target` has a record with `segment` = `{niche}`; `review` has a record with `period_end` on or after the step's `play_run.started_at` |

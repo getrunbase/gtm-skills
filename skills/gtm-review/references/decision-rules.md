@@ -5,13 +5,13 @@ The AI extracts the numbers; these rules decide. Apply them in this order, per r
 ## Inputs per item
 
 - `weeks = days in the period / 7`, rounded to 2 decimals (a 30-day month gives 4.29, a 7-day week gives 1).
-- `target`: for a channel, `channel.weekly_target x weeks`, rounded to 2 decimals. For a campaign, the number in `gtm_plan.success_metric` only when the text holds exactly one number ("10 demo calls per month" gives 10, scaled to the period the same way); otherwise ask the user for the number. Empty when no target is known.
+- `target`: for a channel, `channel.weekly_target x weeks`, rounded to 2 decimals. For a `campaign` record, `campaign.target` (its `metric` names what it counts, `campaign.min_volume` is the `min_volume`). For a `gtm_plan` item, the number in `gtm_plan.success_metric` only when the text holds exactly one number ("10 demo calls per month" gives 10, scaled to the period the same way); otherwise ask the user for the number. Empty when no target is known.
 - `metric`: what `target` and `actual` count. For a channel, `channel.leading_metric`. If `leading_metric` is empty, the metric is unknown: give `no_data` and ask which metric the `weekly_target` counts.
 - `actual`: the result for the same metric and period, from the user or from Runbase records. Empty when unknown. A stated zero is `0`, not empty.
 - `volume`: the activity behind the result (emails sent, posts, jobs done, ad clicks). Empty when unknown.
 - `result`: the downstream result metric (meetings, deals, orders, booked jobs). Empty when unknown.
 - `below_streak`: how many reviews in a row this item had `attainment < 0.7`, read from the previous `review_decision` records of the same `item_key`. With no history (standalone mode, first review), use the user's answer: below last period gives 1, not below gives 0, unknown stays empty. Empty is never read as 0.
-- `past_stop`: true when the item's stop date (`gtm_plan.due`, `channel.review_date`, `message.stop_date`) is before the review end date; empty when there is no stop date.
+- `past_stop`: true when the item's stop date (`gtm_plan.due`, `campaign.stop_date`, `channel.review_date`, `message.stop_date`) is before the review end date; empty when there is no stop date.
 
 ## Formulas
 

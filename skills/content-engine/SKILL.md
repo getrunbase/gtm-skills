@@ -84,7 +84,7 @@ Nothing is published without the user's OK.
 
 ## Step 6: hand off
 
-End with the next 3 skills in order, one line each: usually the Content page this skill creates (leads per piece; `gtm-dashboard` does not read `content_item` yet), `gtm-review` (keeps the topics that bring leads), and `messaging-framework` or `persona-builder` when content results contradict a pillar or reveal a new objection. Only route to installed skills; for a missing one, give the manual next step. Ask which one to start.
+End with the next 3 skills in order, one line each: usually the Content page this skill creates (leads per piece; `gtm-dashboard` also shows them), `gtm-review` (keeps the topics that bring leads), and `messaging-framework` or `persona-builder` when content results contradict a pillar or reveal a new objection. Only route to installed skills; for a missing one, give the manual next step. Ask which one to start.
 
 ## Standalone mode
 

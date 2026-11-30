@@ -29,6 +29,8 @@ This skill creates only `funnel_target` and `kpi_snapshot`. It reads everything 
 | `message` | `messaging-framework` | `key`, `segment`, `persona`, `angle`, `channel`, `sends`, `replies`, `conversions`, `status` | Sends and replies come from leads or sequences |
 | `lead_score` | `lead-scoring` | `key`, `segment`, `tier`, `scored_on`, `status` | Leads and qualified come from another lead object, else unknown |
 | `sequence`, `enrollment`, `touch` | `hook-and-sequence` | `sequence`: `key`, `segment`, `message`, `persona`; `enrollment`: `key`, `sequence`, `status`, `reply_outcome`, `replied_at`; `touch`: `key`, `enrollment`, `sequence`, `channel`, `status`, `sent_at` | Sends and replies come from `message`, else unknown |
+| `campaign` | `campaign-hypotheses` | `key`, `name`, `segment`, `channel`, `angle`, `status`, `metric`, `target`, `volume`, `actual`, `stop_date`, `verdict` | Campaign block is hidden |
+| `content_item` | `content-engine` | `key`, `segment`, `persona`, `angle`, `status`, `published_at`, `views`, `clicks`, `leads`, `lead_rate` | Content block is hidden; leads from content stay unknown |
 | deals or customers | the user's CRM (no skill of this chain creates them) | deal or customer object | Deals show "unknown"; step 4 names the next step |
 
 Deal and meeting objects have no owner in the chain. Find them in `workspace.describe` by name and fields, confirm the mapping with the user once (which field is the meeting date, the won status), and store it in the `funnel_target` note. A segment, angle or persona of a send comes from its `sequence` (`sequence.segment`, `sequence.persona`, and `message.angle` through `sequence.message` = `message.key`). Records of a segment are those whose `segment` field equals the exact `segment.name`.
@@ -88,6 +90,7 @@ Run steps 1 to 4 from the numbers the user pasted. Output one markdown document:
    - `ChartCard` funnel: bars per stage, actual against target, read from `kpi_snapshot` (`dimension` = total, latest `week`) and `funnel_target`.
    - `ChartCard` trend: weekly meetings and replies against `target_weekly`, over the last 12 `week` values.
    - `ChartCard` breakdowns: reply rate by angle, by segment and by channel, only rows with `sample` >= 30.
+   - A `DataTable` of `campaign` with status `ready` or `running` (`fields={["name", "segment", "channel", "target", "volume", "actual", "stop_date", "verdict"]}`), and a `ChartCard` of `content_item` `leads` by `angle` over published items; empty numbers stay blank, never 0.
    - A missing source renders as an empty state naming the skill to run, never as 0 or an error.
    Read-only page: no write permission. Reference objects by the uuid returned by `objects.get`. Check with `page.errors` and `page.screenshot`: the page passes only when both are clean, the screenshot console has no error, and every card shows a value or "unknown" (an unknown metric never shows 0). Fix and recheck before reporting; if the cause is in the renderer (for example a `Failed to load resource` console error with `page.errors` empty and no fetch in the page code), tell the user and send it with `feedback.send` instead of looping.
 7. **Report**: list what was created, link the page, give the read-out of step 4.

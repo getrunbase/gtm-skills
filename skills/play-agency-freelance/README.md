@@ -12,7 +12,7 @@ A ready-to-run GTM strategy for agencies and freelancers: one niche picked from 
 
 | Type | Name | Purpose |
 | --- | --- | --- |
-| Object | `agency_play_step` | Progress of the play: one record per niche and step, with status and output |
+| Object | `play_run` | Progress of the play: one record per niche and step, with status and output |
 | Page | Agency play | The next step, the steps done and links to the pages of the chain |
 
 The chained skills create their own objects, workflows and pages (plan, ICP, positioning, leads, signals, teardowns, sequences, replies, dashboard, weekly review). Without Runbase, you get the same play as markdown documents.

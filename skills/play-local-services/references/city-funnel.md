@@ -1,6 +1,6 @@
 # City read-out
 
-Computed in code, per city, across every segment of the play (the segments with a `play_run` record of `play-local-services` for this company), from objects the play reads only. Segments are category x city, so the comparison between cities is a comparison between segments; a city in several segments (two categories) sums them.
+Computed in code, per city, across every segment of the play (the segments with a `play_run` record with `play` = `play-local-services`), from objects the play reads only. Segments are category x city, so the comparison between cities is a comparison between segments; a city in several segments (two categories) sums them.
 
 ## Join
 
