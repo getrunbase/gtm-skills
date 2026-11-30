@@ -26,7 +26,6 @@
         "mcp"
       ],
       "skills": [
-        "./skills/example-skill",
         "./skills/gtm-strategy",
         "./skills/icp-builder",
         "./skills/persona-builder",
