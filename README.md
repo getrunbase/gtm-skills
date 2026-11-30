@@ -25,6 +25,7 @@ Then ask your agent for the result, for example: "<example prompt>".
 | Skill | What you get |
 | --- | --- |
 | [example-skill](skills/example-skill/) | <One line: the result, not the plumbing.> |
+| [gtm-strategy](skills/gtm-strategy/) | A go-to-market plan built for what you sell, kept as a living plan |
 
 ## What you need to run it
 
