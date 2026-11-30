@@ -6,6 +6,7 @@
     "api_keys.revoke",
     "audit.list",
     "blocks.list",
+    "blocks.schema",
     "connections.delete",
     "connections.list",
     "connections.providers",
