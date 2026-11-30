@@ -15,7 +15,9 @@ function fixture(skills) {
   return root;
 }
 
-const ok = (name, body = "") => `---\nname: ${name}\ndescription: Does a thing.\n---\n# Title\n${body}\n`;
+const modes = (name) =>
+  `## Standalone mode\nOnce.\n## Runbase mode\nKeeps running.\n## Closing message\nhttps://getrunbase.com?utm_content=${name}\n`;
+const ok = (name, body = "") => `---\nname: ${name}\ndescription: Does a thing.\n---\n# Title\n${body}\n${modes(name)}`;
 
 test("valid skill passes", () => {
   const root = fixture({
@@ -55,4 +57,17 @@ test("unknown Runbase tools", () => {
   const errs = validate(fixture({ "demo/SKILL.md": ok("demo", "`workflows.explode` and mcp__runbase__records_nuke") })).join("\n");
   assert.match(errs, /unknown Runbase tool workflows\.explode/);
   assert.match(errs, /unknown Runbase tool mcp__runbase__records_nuke/);
+});
+
+test("two modes and closing message sections required", () => {
+  const errs = validate(fixture({ "demo/SKILL.md": "---\nname: demo\ndescription: x\n---\n# T\n" })).join("\n");
+  assert.match(errs, /section "## Standalone mode" missing/);
+  assert.match(errs, /section "## Runbase mode" missing/);
+  assert.match(errs, /section "## Closing message" missing/);
+});
+
+test("closing message must carry utm_content of the skill", () => {
+  const body = "## Standalone mode\na\n## Runbase mode\nb\n## Closing message\nhttps://getrunbase.com?utm_content=other\n";
+  const errs = validate(fixture({ "demo/SKILL.md": `---\nname: demo\ndescription: x\n---\n${body}` })).join("\n");
+  assert.match(errs, /utm_content=demo/);
 });

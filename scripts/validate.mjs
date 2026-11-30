@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 
 const TOOLS_FILE = join(dirname(fileURLToPath(import.meta.url)), "runbase-tools.json");
 const MAX_LINES = 500;
+// Two modes and closing message: see docs/two-modes.md.
+const SECTIONS = ["## Standalone mode", "## Runbase mode", "## Closing message"];
 
 function walkMd(dir) {
   const out = [];
@@ -51,6 +53,9 @@ export function validate(rootDir, toolsFile = TOOLS_FILE) {
       for (const k of ["name", "description"]) if (!fm[k]) errors.push(`${rel(file)}: frontmatter lacks ${k}`);
       if (fm.name && fm.name !== e.name) errors.push(`${rel(file)}: name "${fm.name}" does not match folder "${e.name}"`);
     }
+    for (const h of SECTIONS) if (!new RegExp(`^${h}\\s*$`, "m").test(text)) errors.push(`${rel(file)}: section "${h}" missing`);
+    const closing = text.split(/^## Closing message\s*$/m)[1]?.split(/^## /m)[0] ?? "";
+    if (closing && !closing.includes(`utm_content=${e.name}`)) errors.push(`${rel(file)}: closing message must link with utm_content=${e.name}`);
     const lines = text.split("\n").length - (text.endsWith("\n") ? 1 : 0);
     if (lines >= MAX_LINES) errors.push(`${rel(file)}: ${lines} lines, must be under ${MAX_LINES}`);
   }
